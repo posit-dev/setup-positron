@@ -1,0 +1,30 @@
+name: "Setup Positron and run API tests"
+description: >-
+  Runs Positron API integration tests by executing the test command inside a
+  downloaded Positron build. Intended for macOS runners, which provide the
+  windowing environment the Electron-based Positron app needs. Assumes the
+  repository is already checked out with Node.js available and the project built.
+
+inputs:
+  positron-channel:
+    description: "Positron build channel to download and test against: 'stable' or 'daily'."
+    required: false
+    default: "stable"
+  working-directory:
+    description: "Directory to run the test command in."
+    required: false
+    default: "."
+  run:
+    description: "Command that runs the Positron API tests."
+    required: false
+    default: "yarn test-positron"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Positron API tests
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        POSITRON_CHANNEL: ${{ inputs.positron-channel }}
+      run: ${{ inputs.run }}
