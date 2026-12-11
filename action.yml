@@ -1,9 +1,10 @@
 name: "Setup Positron and run API tests"
 description: >-
   Runs Positron API integration tests by executing the test command inside a
-  downloaded Positron build. Intended for macOS runners, which provide the
-  windowing environment the Electron-based Positron app needs. Assumes the
-  repository is already checked out with Node.js available and the project built.
+  downloaded Positron build. Works on Linux and macOS runners. On Linux, wrap
+  the test command in xvfb-run, because the Electron-based Positron app needs a
+  display server. Assumes the repository is already checked out with Node.js
+  available and the project built.
 
 inputs:
   positron-channel:
